@@ -9,6 +9,17 @@ Start with Station 01: The Last Signal.
 
 Music and visuals made with AI tools."""
 CHAVES = '"dark ambient" "ambient guitar" "sci-fi ambience" "winter ambience" "focus music" "study music" "sleep music" "isolated outpost"'
+def comentar(yt, canal):
+    """Um comentario do canal em cada video ja publico. Nunca repete e nunca comenta em video de outro canal."""
+    import glob, json
+    for p in sorted(glob.glob("videos/*/video.json")):
+        v = json.load(open(p))
+        if not (v.get("id") and v.get("comentario")): continue
+        i = yt.videos().list(part="snippet,status", id=v["id"]).execute().get("items", [])
+        if not i or i[0]["snippet"]["channelId"] != canal or i[0]["status"]["privacyStatus"] != "public": print("Ainda nao publico:", v["id"]); continue
+        ja = yt.commentThreads().list(part="snippet", videoId=v["id"], maxResults=100, order="time").execute().get("items", [])
+        if any(t["snippet"]["topLevelComment"]["snippet"].get("authorChannelId", {}).get("value") == canal for t in ja): print("Ja comentado:", v["id"]); continue
+        yt.commentThreads().insert(part="snippet", body={"snippet": {"videoId": v["id"], "topLevelComment": {"snippet": {"textOriginal": v["comentario"]}}}}).execute(); print("Comentado:", v["id"])
 def main():
     e = {k: os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")}
     if not all(e.values()): print("Chaves do YouTube ainda nao configuradas. Nada a fazer."); return
@@ -30,6 +41,7 @@ def main():
     except Exception as x: print("Canal nao preenchido:", x)
     ordem = open("publicar.txt").read().split()
     if ordem[0] == "conferir": return
+    if ordem[0] == "comentar": return comentar(yt, c[0]["id"])
     if ordem[1] == "texto":   # 'NN texto IDDOVIDEO': troca so a historia na descricao, sem mexer no resto
         import json
         i = yt.videos().list(part="snippet", id=ordem[2]).execute()["items"][0]["snippet"]; h = json.load(open(f"videos/{ordem[0]}/video.json"))["historia"]
