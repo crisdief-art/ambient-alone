@@ -39,9 +39,14 @@ def main():
         if mudou: yt.channels().update(part="brandingSettings", body={"id": c[0]["id"], "brandingSettings": b}).execute()
         print("Canal: bio e banner conferidos.")
     except Exception as x: print("Canal nao preenchido:", x)
-    ordem = open("publicar.txt").read().split()
+    ordem = (os.environ.get("ORDEM") or open("publicar.txt").read()).split()
     if ordem[0] == "conferir": return
-    if ordem[0] == "comentar": return comentar(yt, c[0]["id"])
+    if ordem[0] == "comentar": 
+        try: comentar(yt, c[0]["id"])
+        except Exception as x:
+            if "insufficient" not in str(x).lower(): raise
+            print("Falta a permissao de comentarios (youtube.force-ssl). Nada foi comentado.")
+        return
     if ordem[1] == "texto":   # 'NN texto IDDOVIDEO': troca so a historia na descricao, sem mexer no resto
         import json
         i = yt.videos().list(part="snippet", id=ordem[2]).execute()["items"][0]["snippet"]; h = json.load(open(f"videos/{ordem[0]}/video.json"))["historia"]

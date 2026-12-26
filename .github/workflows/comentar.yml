@@ -1,0 +1,23 @@
+name: comentar
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 15 * * 1"   # segunda, 12:37 em Brasilia: comenta no video que acabou de sair
+permissions: {contents: read}
+concurrency: publicar
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install google-api-python-client google-auth
+          python publicar.py 2>&1 | tee saida.txt; R=${PIPESTATUS[0]}
+          echo "::notice::$(tail -8 saida.txt | tr '\n' ' ')"; exit $R
+        env:
+          ORDEM: comentar
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
