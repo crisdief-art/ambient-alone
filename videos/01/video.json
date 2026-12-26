@@ -1,6 +1,60 @@
-{"titulo":"THE LAST SIGNAL — Dark Ambient Music from a Frozen Relay Station | 2 Hours",
-"historia":"You were sent to Station 01 for one winter. That was three winters ago.\n\nEvery night the beam sweeps the water, and every night the relay sends the same message toward the towers. Nobody remembers who built them. The number on the first one matches the number on your door.\n\nTonight, for the first time, something answered.\n\nSlow dark ambient guitar and deep drones for focus, reading, relaxation and sleep.",
-"musicas":["Cold Relay","Three Winters","Black Water, White Sky","The Towers Don't Sleep","Something Answered"],
-"volume":[-18.3,-14.8,-14.1,-13.8,-13.7],
-"ordem":[1,2,3,4,5,3,1,5,2,4,1,3,5,4,2,3,1,4,5,2,3,4,1,2,5,1],
-"tags":["dark ambient","dark ambient music","ambient guitar","sci-fi ambience","winter ambience","isolated outpost","post apocalyptic ambience","focus music","study music","sleep music","deep focus","ambient alone"]}
+{
+"titulo": "THE LAST SIGNAL — Dark Ambient Music from a Frozen Relay Station | 2 Hours",
+"historia": "You were sent to Station 01 for one winter. That was three winters ago.\n\nEvery night the red light blinks over the ice, and every night the relay sends the same message toward the towers. Nobody remembers who built them, or why their lights are still on.\n\nTonight, for the first time, something answered.\n\nSlow dark ambient guitar and deep drones for focus, reading, relaxation and sleep.",
+"musicas": [
+"Cold Relay",
+"Three Winters",
+"Black Water, White Sky",
+"The Towers Don't Sleep",
+"Something Answered"
+],
+"volume": [
+-18.3,
+-14.8,
+-14.1,
+-13.8,
+-13.7
+],
+"ordem": [
+1,
+2,
+3,
+4,
+5,
+3,
+1,
+5,
+2,
+4,
+1,
+3,
+5,
+4,
+2,
+3,
+1,
+4,
+5,
+2,
+3,
+4,
+1,
+2,
+5,
+1
+],
+"tags": [
+"dark ambient",
+"dark ambient music",
+"ambient guitar",
+"sci-fi ambience",
+"winter ambience",
+"isolated outpost",
+"post apocalyptic ambience",
+"focus music",
+"study music",
+"sleep music",
+"deep focus",
+"ambient alone"
+]
+}

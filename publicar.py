@@ -1,4 +1,4 @@
-"""Robo do Ambient Alone. publicar.txt diz o que fazer: 'conferir' | 'NN teste' (privado) | 'NN publico' | 'NN 2027-01-04T12:00' (agendado, Brasilia)."""
+"""Robo do Ambient Alone. publicar.txt diz o que fazer: 'conferir' | 'NN texto ID' (corrige a historia) | 'NN teste' (privado) | 'NN publico' | 'NN 2027-01-04T12:00' (agendado, Brasilia)."""
 import os, time
 CANAL = "ambientalone"   # trava: nunca publica em outro canal
 BIO = """Dark ambient music from the last stations.
@@ -30,6 +30,12 @@ def main():
     except Exception as x: print("Canal nao preenchido:", x)
     ordem = open("publicar.txt").read().split()
     if ordem[0] == "conferir": return
+    if ordem[1] == "texto":   # 'NN texto IDDOVIDEO': troca so a historia na descricao, sem mexer no resto
+        import json
+        i = yt.videos().list(part="snippet", id=ordem[2]).execute()["items"][0]["snippet"]; h = json.load(open(f"videos/{ordem[0]}/video.json"))["historia"]
+        if i["channelId"] != c[0]["id"] or "\n\nTRACKLIST" not in i["description"]: raise SystemExit("Video errado ou sem tracklist. Nada foi alterado.")
+        n = {k: i[k] for k in ("title", "tags", "categoryId", "defaultLanguage") if k in i}; n["description"] = h+i["description"][i["description"].index("\n\nTRACKLIST"):]
+        yt.videos().update(part="snippet", body={"id": ordem[2], "snippet": n}).execute(); print("Texto trocado:", ordem[2]); return
     if longo != "allowed": raise SystemExit("Telefone do canal ainda nao verificado: o YouTube recusaria um video de 2 horas.")
     from gerar import gerar
     n, modo = ordem; v = gerar(n)
