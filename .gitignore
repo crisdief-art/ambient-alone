@@ -3,3 +3,6 @@ som.m4a
 lista.txt
 saida.txt
 __pycache__
+tiktok-*.mp4
+!videos/*/tiktok-*.mp4
+corte.m4a

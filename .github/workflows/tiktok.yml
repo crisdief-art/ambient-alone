@@ -1,0 +1,20 @@
+name: tiktok
+on:
+  workflow_dispatch:
+  push: {branches: [main], paths: [tiktok.txt]}
+permissions: {contents: write}
+concurrency: tiktok
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          N=$(tr -cd 0-9 < tiktok.txt); python tiktok.py $N
+          gh release view tiktok >/dev/null 2>&1 || gh release create tiktok --title "Versoes para o TikTok" --notes "Arquivos do robo"
+          gh release upload tiktok tiktok-$N.mp4 --clobber
+          echo "::notice::pronto tiktok-$N.mp4 $(stat -c%s tiktok-$N.mp4)"
+        env: {GH_TOKEN: "${{ github.token }}"}
