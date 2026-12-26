@@ -1,0 +1,46 @@
+"""Robo do Ambient Alone. publicar.txt diz o que fazer: 'conferir' | 'NN teste' (privado) | 'NN publico' | 'NN 2027-01-04T12:00' (agendado, Brasilia)."""
+import os, time
+CANAL = "ambientalone"   # trava: nunca publica em outro canal
+BIO = """Dark ambient music from the last stations.
+
+Each video is a remote outpost, someone who stayed behind, and a new page of the same story. Slow guitar, deep drones, wind and distant radio for focus, reading, late nights and sleep.
+
+Start with Station 01: The Last Signal.
+
+Music and visuals made with AI tools."""
+CHAVES = '"dark ambient" "ambient guitar" "sci-fi ambience" "winter ambience" "focus music" "study music" "sleep music" "isolated outpost"'
+def main():
+    e = {k: os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")}
+    if not all(e.values()): print("Chaves do YouTube ainda nao configuradas. Nada a fazer."); return
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload as M
+    yt = build("youtube", "v3", credentials=Credentials(None, refresh_token=e["YT_REFRESH_TOKEN"], client_id=e["YT_CLIENT_ID"], client_secret=e["YT_CLIENT_SECRET"], token_uri="https://oauth2.googleapis.com/token"))
+    c = yt.channels().list(part="snippet,brandingSettings,status", mine=True).execute().get("items", []); nome = c[0]["snippet"]["title"] if c else "nenhum"
+    if CANAL not in nome.lower().replace(" ", ""): raise SystemExit(f"A chave abre '{nome}', nao o canal certo. Nada foi feito.")
+    longo = c[0]["status"].get("longUploadsStatus"); print("Canal OK:", nome, "| videos longos (telefone verificado):", longo)
+    try:
+        b = c[0]["brandingSettings"]; k = b.setdefault("channel", {}); mudou = False
+        for campo, valor in (("description", BIO), ("keywords", CHAVES)):
+            if not k.get(campo): k[campo] = valor; mudou = True
+        if not (b.get("image") or {}).get("bannerExternalUrl"):
+            b["image"] = {"bannerExternalUrl": yt.channelBanners().insert(media_body=M("banner.jpg", mimetype="image/jpeg")).execute()["url"]}; mudou = True
+        if mudou: yt.channels().update(part="brandingSettings", body={"id": c[0]["id"], "brandingSettings": b}).execute()
+        print("Canal: bio e banner conferidos.")
+    except Exception as x: print("Canal nao preenchido:", x)
+    ordem = open("publicar.txt").read().split()
+    if ordem[0] == "conferir": return
+    if longo != "allowed": raise SystemExit("Telefone do canal ainda nao verificado: o YouTube recusaria um video de 2 horas.")
+    from gerar import gerar
+    n, modo = ordem; v = gerar(n)
+    s = {"privacyStatus": "public" if modo == "publico" else "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
+    if modo not in ("publico", "teste"): s["publishAt"] = modo+":00-03:00"
+    q = yt.videos().insert(part="snippet,status", body={"snippet": {"title": v["titulo"], "description": v["descricao"], "tags": v["tags"], "categoryId": "10", "defaultLanguage": "en"}, "status": s},
+        media_body=M("video.mp4", mimetype="video/mp4", chunksize=16 << 20, resumable=True))
+    r = None
+    while r is None: _, r = q.next_chunk(num_retries=5)
+    print("Enviado:", modo, "https://youtu.be/"+r["id"])
+    for t in range(6):
+        try: yt.thumbnails().set(videoId=r["id"], media_body=M(f"videos/{n}/capa.jpg", mimetype="image/jpeg")).execute(); print("Capa enviada."); break
+        except Exception as x: print("Capa:", x); time.sleep(30*(t+1))
+if __name__ == "__main__": main()
