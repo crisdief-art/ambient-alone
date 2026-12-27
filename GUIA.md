@@ -4,7 +4,7 @@ Pedido do Cris em 27/12/2026. Referencia: canal Ambient Outpost (UCdCdZg90LAvxLW
 
 ## Verdade sempre
 - A musica e feita com IA (Suno) e a imagem nasce em IA. Nunca escrever "no AI", "handmade", "composed by hand", "recorded" ou algo que de a entender isso.
-- Toda descricao termina com "Music and visuals made with AI tools." No YouTube, containsSyntheticMedia = True; no TikTok, marcado como IA.
+- Pedido do Cris em 27/12/2026: nao escrever mais "made with AI" nas descricoes, playlists, bios nem Shorts. O selo oficial das plataformas continua: no YouTube, containsSyntheticMedia = True; no TikTok, marcado como IA (regra delas para cena realista feita com IA). Se alguem perguntar nos comentarios, nunca negar.
 - So citar na descricao sons que estao mesmo no video. Radio so a partir da Station 03.
 
 ## Som (Station 03 em diante)

@@ -1,4 +1,4 @@
-"""Robo do Ambient Alone. publicar.txt diz o que fazer: 'conferir' | 'playlists' (uma por Station) | 'bio' (troca a bio pela de bio-youtube.txt) | 'NN texto ID' (corrige a historia) | 'NN cancelar ID' (tira do agendamento um video antigo que ainda nao estreou; fica privado) | 'NN teste' (privado) | 'NN publico' | 'NN 2027-01-04T12:00' (agendado, Brasilia)."""
+"""Robo do Ambient Alone. publicar.txt diz o que fazer: 'conferir' | 'playlists' (uma por Station) | 'bio' (troca a bio pela de bio-youtube.txt) | 'limpar' (tira a frase FRASE das descricoes dos videos e playlists e troca a bio; nao mexe no selo de conteudo sintetico) | 'NN texto ID' (corrige a historia) | 'NN cancelar ID' (tira do agendamento um video antigo que ainda nao estreou; fica privado) | 'NN teste' (privado) | 'NN publico' | 'NN 2027-01-04T12:00' (agendado, Brasilia)."""
 import os, time
 CANAL = "ambientalone"   # trava: nunca publica em outro canal
 BIO = open("bio-youtube.txt", encoding="utf-8").read().strip()
@@ -14,6 +14,31 @@ def comentar(yt, canal):
         ja = yt.commentThreads().list(part="snippet", videoId=v["id"], maxResults=100, order="time").execute().get("items", [])
         if any(t["snippet"]["topLevelComment"]["snippet"].get("authorChannelId", {}).get("value") == canal for t in ja): print("Ja comentado:", v["id"]); continue
         yt.commentThreads().insert(part="snippet", body={"snippet": {"videoId": v["id"], "topLevelComment": {"snippet": {"textOriginal": v["comentario"]}}}}).execute(); print("Comentado:", v["id"])
+FRASE = "Music and visuals made with AI tools."
+def limpar(yt, canal):
+    """Tira FRASE das descricoes ja publicadas ou agendadas. So troca o texto: status, estreia e selo de conteudo sintetico ficam como estao."""
+    tira = lambda d: d.replace("\n\n"+FRASE, "").replace(FRASE, "").strip()
+    envios = yt.channels().list(part="contentDetails", id=canal).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]; ids, pag = [], None
+    while True:
+        r = yt.playlistItems().list(part="contentDetails", playlistId=envios, maxResults=50, pageToken=pag).execute(); ids += [i["contentDetails"]["videoId"] for i in r["items"]]; pag = r.get("nextPageToken")
+        if not pag: break
+    for k in range(0, len(ids), 50):
+        for v in yt.videos().list(part="snippet", id=",".join(ids[k:k+50])).execute()["items"]:
+            i = v["snippet"]
+            if i["channelId"] != canal or FRASE not in i["description"]: print("Sem a frase:", v["id"]); continue
+            n = {c: i[c] for c in ("title", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if c in i}; n["description"] = tira(i["description"])
+            yt.videos().update(part="snippet", body={"id": v["id"], "snippet": n}).execute()
+            d = yt.videos().list(part="snippet,status", id=v["id"]).execute()["items"][0]; s = d["status"]
+            print("Video limpo:", v["id"], FRASE not in d["snippet"]["description"], "|", s["privacyStatus"], s.get("publishAt", ""), "| selo:", s.get("containsSyntheticMedia"))
+    pag = None
+    while True:
+        l = yt.playlists().list(part="snippet,status", mine=True, maxResults=50, pageToken=pag).execute()
+        for x in l.get("items", []):
+            if FRASE not in x["snippet"].get("description", ""): continue
+            n = {c: x["snippet"][c] for c in ("title", "defaultLanguage") if c in x["snippet"]}; n["description"] = tira(x["snippet"]["description"])
+            yt.playlists().update(part="snippet,status", body={"id": x["id"], "snippet": n, "status": {"privacyStatus": x["status"]["privacyStatus"]}}).execute(); print("Playlist limpa:", x["snippet"]["title"])
+        pag = l.get("nextPageToken")
+        if not pag: break
 def playlists(yt, canal, novo=None):
     """Uma playlist por Station. Fica privada ate o video estrear e so entao vira publica. Pode rodar quantas vezes quiser: nao repete nada."""
     import glob, json, string
@@ -31,7 +56,7 @@ def playlists(yt, canal, novo=None):
         quer = "public" if i[0]["status"]["privacyStatus"] == "public" else "private"
         nome = string.capwords(v["titulo"].split(" \u2014 ")[0]); x = tem.get(f"Station {n}")
         if not x:
-            texto = v["historia"].split("\n\n")[0]+f"\n\nEverything from Station {n} of Ambient Alone: dark ambient music for focus, reading, relaxation and sleep.\n\nMusic and visuals made with AI tools."
+            texto = v["historia"].split("\n\n")[0]+f"\n\nEverything from Station {n} of Ambient Alone: dark ambient music for focus, reading, relaxation and sleep."
             x = yt.playlists().insert(part="snippet,status", body={"snippet": {"title": f"Station {n}: {nome} | Dark Ambient Music", "description": texto, "defaultLanguage": "en"}, "status": {"privacyStatus": quer}}).execute(num_retries=3); time.sleep(5)
         elif quer == "public" and x["status"]["privacyStatus"] != "public":
             k = {c: x["snippet"][c] for c in ("title", "description", "defaultLanguage") if c in x["snippet"]}
@@ -52,7 +77,7 @@ def main():
     longo = c[0]["status"].get("longUploadsStatus"); print("Canal OK:", nome, "| videos longos (telefone verificado):", longo)
     try:
         b = c[0]["brandingSettings"]; k = b.setdefault("channel", {}); mudou = False
-        troca = (os.environ.get("ORDEM") or open("publicar.txt").read()).split()[0] == "bio"   # so 'bio' troca um texto que ja existe
+        troca = (os.environ.get("ORDEM") or open("publicar.txt").read()).split()[0] in ("bio", "limpar")   # so 'bio' troca um texto que ja existe
         for campo, valor in (("description", BIO), ("keywords", CHAVES)):
             if not k.get(campo) or (troca and campo == "description" and k[campo] != valor): k[campo] = valor; mudou = True
         if not (b.get("image") or {}).get("bannerExternalUrl"):
@@ -63,6 +88,7 @@ def main():
     except Exception as x: print("Canal nao preenchido:", x)
     ordem = (os.environ.get("ORDEM") or open("publicar.txt").read()).split()
     if ordem[0] in ("conferir", "bio"): return
+    if ordem[0] == "limpar": limpar(yt, c[0]["id"]); return
     if ordem[0] == "playlists": playlists(yt, c[0]["id"]); return
     if ordem[0] == "comentar": 
         try: playlists(yt, c[0]["id"])   # abre a playlist da Station que acabou de estrear

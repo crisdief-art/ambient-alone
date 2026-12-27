@@ -22,7 +22,7 @@ def gerar(n):
     L = dur(p/"loop.mp4"); voltas = max(0, math.floor((dur("som.m4a")-dur(p/"intro.mp4")-dur(p/"outro.mp4"))/L+.02))
     pathlib.Path("lista.txt").write_text("\n".join([f"file {p}/intro.mp4"]+[f"file {p}/loop.mp4"]*voltas+[f"file {p}/outro.mp4"]))
     subprocess.run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i","lista.txt","-i","som.m4a","-map","0:v","-map","1:a","-c","copy","-shortest","-movflags","+faststart","video.mp4"], check=True)
-    v["descricao"] = v["historia"]+"\n\nTRACKLIST\n"+"\n".join(faixas)+"\n\nMusic and visuals made with AI tools.\n\n#DarkAmbient #SciFiAmbience #FocusMusic"
+    v["descricao"] = v["historia"]+"\n\nTRACKLIST\n"+"\n".join(faixas)+"\n\n#DarkAmbient #SciFiAmbience #FocusMusic"
     print("Video pronto:", hora(dur("video.mp4"))); return v
 if __name__ == "__main__":
     import sys; print(gerar(sys.argv[1])["descricao"])

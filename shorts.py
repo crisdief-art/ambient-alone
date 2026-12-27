@@ -36,7 +36,7 @@ def main():
     from googleapiclient.http import MediaFileUpload
     agora = dt.datetime.now(BRT); quando = agora.replace(hour=HORA, minute=0, second=0, microsecond=0); st = {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
     if quando > agora+dt.timedelta(minutes=15): st.update(privacyStatus="private", publishAt=quando.isoformat())
-    texto = " ".join(c["frases"])+f"\n\nStation {e[0]}: {nome}. The full 2 hours are on this channel.\nhttps://youtu.be/{v['id']}\n\nMusic and visuals made with AI tools.\n\n#darkambient #scifi #shorts"
+    texto = " ".join(c["frases"])+f"\n\nStation {e[0]}: {nome}. The full 2 hours are on this channel.\nhttps://youtu.be/{v['id']}\n\n#darkambient #scifi #shorts"
     r = yt.videos().insert(part="snippet,status", body={"snippet": {"title": c["titulo"][:100], "description": texto, "tags": v["tags"], "categoryId": "10", "defaultLanguage": "en"}, "status": st},
         media_body=MediaFileUpload("short.mp4", mimetype="video/mp4", resumable=True)).execute(num_retries=5)
     print("Short:", c["titulo"], "|", f"{quando:%d/%m %H:%M}" if "publishAt" in st else "no ar", "https://youtu.be/"+r["id"])
