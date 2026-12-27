@@ -30,3 +30,7 @@ Ideias originais para as proximas:
 
 ## Acompanhar
 Anotar em TENDENCIAS.md o que esta funcionando no Ambient Outpost. Mudar este guia so quando os dados mostrarem algo novo.
+
+## Playlists (pedido do Cris em 27/12/2026)
+- Uma playlist por Station, com o nome "Station NN: Titulo | Dark Ambient Music". O robo cria sozinho ao publicar; fica privada ate a estreia e abre na segunda, na rodada das 12:37.
+- Depois de publicar, gravar o "id" do video no video.json: sem ele a playlist nao abre sozinha.

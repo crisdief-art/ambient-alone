@@ -1,4 +1,4 @@
-"""Robo do Ambient Alone. publicar.txt diz o que fazer: 'conferir' | 'bio' (troca a bio pela de bio-youtube.txt) | 'NN texto ID' (corrige a historia) | 'NN teste' (privado) | 'NN publico' | 'NN 2027-01-04T12:00' (agendado, Brasilia)."""
+"""Robo do Ambient Alone. publicar.txt diz o que fazer: 'conferir' | 'playlists' (uma por Station) | 'bio' (troca a bio pela de bio-youtube.txt) | 'NN texto ID' (corrige a historia) | 'NN teste' (privado) | 'NN publico' | 'NN 2027-01-04T12:00' (agendado, Brasilia)."""
 import os, time
 CANAL = "ambientalone"   # trava: nunca publica em outro canal
 BIO = open("bio-youtube.txt", encoding="utf-8").read().strip()
@@ -14,6 +14,32 @@ def comentar(yt, canal):
         ja = yt.commentThreads().list(part="snippet", videoId=v["id"], maxResults=100, order="time").execute().get("items", [])
         if any(t["snippet"]["topLevelComment"]["snippet"].get("authorChannelId", {}).get("value") == canal for t in ja): print("Ja comentado:", v["id"]); continue
         yt.commentThreads().insert(part="snippet", body={"snippet": {"videoId": v["id"], "topLevelComment": {"snippet": {"textOriginal": v["comentario"]}}}}).execute(); print("Comentado:", v["id"])
+def playlists(yt, canal, novo=None):
+    """Uma playlist por Station. Fica privada ate o video estrear e so entao vira publica. Pode rodar quantas vezes quiser: nao repete nada."""
+    import glob, json, string
+    tem, pag = {}, None
+    while True:
+        l = yt.playlists().list(part="snippet,status", mine=True, maxResults=50, pageToken=pag).execute()
+        for x in l.get("items", []): tem.setdefault(x["snippet"]["title"].split(":")[0], x)
+        pag = l.get("nextPageToken")
+        if not pag: break
+    for p in sorted(glob.glob("videos/*/video.json")):
+        v = json.load(open(p)); n = p.split("/")[1]; vid = novo[1] if novo and novo[0] == n else v.get("id")
+        if not vid: continue
+        i = yt.videos().list(part="snippet,status", id=vid).execute().get("items", [])
+        if not i or i[0]["snippet"]["channelId"] != canal: print("Playlist: video nao encontrado no canal:", vid); continue
+        quer = "public" if i[0]["status"]["privacyStatus"] == "public" else "private"
+        nome = string.capwords(v["titulo"].split(" \u2014 ")[0]); x = tem.get(f"Station {n}")
+        if not x:
+            texto = v["historia"].split("\n\n")[0]+f"\n\nEverything from Station {n} of Ambient Alone: dark ambient music for focus, reading, relaxation and sleep.\n\nMusic and visuals made with AI tools."
+            x = yt.playlists().insert(part="snippet,status", body={"snippet": {"title": f"Station {n}: {nome} | Dark Ambient Music", "description": texto, "defaultLanguage": "en"}, "status": {"privacyStatus": quer}}).execute(num_retries=3); time.sleep(5)
+        elif quer == "public" and x["status"]["privacyStatus"] != "public":
+            k = {c: x["snippet"][c] for c in ("title", "description", "defaultLanguage") if c in x["snippet"]}
+            x = yt.playlists().update(part="snippet,status", body={"id": x["id"], "snippet": k, "status": {"privacyStatus": "public"}}).execute()
+        if not yt.playlistItems().list(part="id", playlistId=x["id"], videoId=vid).execute().get("items"):
+            yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": x["id"], "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute(num_retries=3)
+        q = len(yt.playlistItems().list(part="id", playlistId=x["id"], maxResults=50).execute().get("items", []))
+        print("Playlist:", x["snippet"]["title"], "|", x["status"]["privacyStatus"], "|", q, "video(s) | https://www.youtube.com/playlist?list="+x["id"])
 def main():
     e = {k: os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")}
     if not all(e.values()): print("Chaves do YouTube ainda nao configuradas. Nada a fazer."); return
@@ -37,7 +63,10 @@ def main():
     except Exception as x: print("Canal nao preenchido:", x)
     ordem = (os.environ.get("ORDEM") or open("publicar.txt").read()).split()
     if ordem[0] in ("conferir", "bio"): return
+    if ordem[0] == "playlists": playlists(yt, c[0]["id"]); return
     if ordem[0] == "comentar": 
+        try: playlists(yt, c[0]["id"])   # abre a playlist da Station que acabou de estrear
+        except Exception as x: print("Playlists:", x)
         try: comentar(yt, c[0]["id"])
         except Exception as x:
             if "insufficient" not in str(x).lower(): raise
@@ -62,4 +91,7 @@ def main():
     for t in range(6):
         try: yt.thumbnails().set(videoId=r["id"], media_body=M(f"videos/{n}/capa.jpg", mimetype="image/jpeg")).execute(); print("Capa enviada."); break
         except Exception as x: print("Capa:", x); time.sleep(30*(t+1))
+    if modo != "teste":
+        try: playlists(yt, c[0]["id"], (n, r["id"]))
+        except Exception as x: print("Playlists:", x)
 if __name__ == "__main__": main()
