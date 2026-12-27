@@ -32,7 +32,8 @@ def main():
         if not (b.get("image") or {}).get("bannerExternalUrl"):
             b["image"] = {"bannerExternalUrl": yt.channelBanners().insert(media_body=M("banner.jpg", mimetype="image/jpeg")).execute()["url"]}; mudou = True
         if mudou: yt.channels().update(part="brandingSettings", body={"id": c[0]["id"], "brandingSettings": b}).execute()
-        print("Canal: bio e banner conferidos.")
+        d = yt.channels().list(part="snippet,brandingSettings", id=c[0]["id"]).execute()["items"][0]; igual = lambda x: (x or "").split() == BIO.split()
+        print("Canal: bio e banner conferidos. Trocou agora:", mudou, "| bio igual ao arquivo:", igual(d["brandingSettings"]["channel"].get("description")), "| publica:", igual(d["snippet"].get("description")))
     except Exception as x: print("Canal nao preenchido:", x)
     ordem = (os.environ.get("ORDEM") or open("publicar.txt").read()).split()
     if ordem[0] in ("conferir", "bio"): return
