@@ -11,7 +11,7 @@ Pedido do Cris em 27/12/2026. Referencia: canal Ambient Outpost (UCdCdZg90LAvxLW
 - No video.json: "camadas": ["vento", "radio"]. O robo baixa a musica, deixa o vento mais presente e poe o radio distante (radio.ogg, feito por camadas.py, sem Suno).
 - Musica: drone, guitarra lenta, sem batida, sem voz, sem coro. O ambiente tem que aparecer, a musica nao cobre.
 - Chuva: so quando a cena tiver chuva. Precisa de uma camada nova, bem realista.
-- As Stations 01 e 02 ja foram montadas sem essas camadas: nao mexer.
+- As Stations 01 e 02 ja foram montadas sem essas camadas: nao mexer. (A 02 usa so o vento mais alto: "vento_db": -9 no video.json.)
 
 ## Imagem (cena original, no mesmo clima)
 Referencia de estilo, nunca copia: nao usar a imagem dele, nem refazer a mesma cena, titulo ou letreiro.
@@ -20,13 +20,21 @@ Referencia de estilo, nunca copia: nao usar a imagem dele, nem refazer a mesma c
 3. Concreto, ferrugem, gelo, neblina, agua ou neve. Foto de cinema, nada de desenho.
 4. Dois pontos de vista, alternando: de fora (abrigo e gigante) e de dentro (mesa com monitores antigos e janela).
 5. Espaco limpo no ceu para um titulo curto, de 2 a 3 palavras.
-6. Movimento leve: neve, nevoa, luz piscando, reflexo. Sem pessoas.
+6. Movimento realista: ver "Padrao de realismo". Sem pessoas.
 - Nunca usar imagem criada no Suno. Perguntar antes de gastar creditos do vidIQ.
 
 Ideias originais para as proximas:
 - 03, de dentro: posto de escuta, radio valvulado aceso, janela congelada, e la fora uma parede de gelo com uma fenda iluminada.
 - 04, de fora: vagao de trem parado e aceso na neve, sob um viaduto de concreto que some na neblina.
 - 05, de dentro: cabine de farol na tempestade, com a silhueta de um navio enorme encalhado.
+
+## Padrao de realismo (pedido do Cris em 27/12/2026: "bem elevado, sem gambiarra")
+- Nenhuma cena sai com menos movimento que a Station 01. O que o vento toca se mexe o tempo todo, sem trechos parados. O que e de concreto ou metal nao se mexe nem deforma.
+- PADRAO, sem gastar creditos: imagem animada em 3D (Three.js), como a Station 01. Por isso, preferir cenas que aceitam bem isso: mar, neve, nevoa, luzes, vista de dentro com janela. Evitar arvores grandes em destaque: distorcer a foto nao convence.
+- SO NA DIFICULDADE: video gerado no vidIQ (MiniMax H3, 2K, 15 s, 330 creditos em 27/12/2026), com a nossa imagem no comeco e no fim. Sempre perguntar ao Cris antes de gastar. Foi o caso da Station 02 (receita em cenas/02-video).
+- Receita do 2K: camera parada no pedido; descartar os segundos parados perto do fim; costurar os quadros em que as arvores coincidem ate dar cerca de 1 minuto (seq.py e monta.py); nevasca 3D por cima (m.js); versao em pe tirada do 2K (m-tiktok.js).
+- Antes de publicar: amostra com som para o Cris aprovar, conferir a emenda do laco, a antena e o abrigo firmes, e a versao em pe.
+- 5 musicas por video, 1 video por semana (decidido em 26/12/2026).
 
 ## Acompanhar
 Anotar em TENDENCIAS.md o que esta funcionando no Ambient Outpost. Mudar este guia so quando os dados mostrarem algo novo.

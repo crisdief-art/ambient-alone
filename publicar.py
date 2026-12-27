@@ -1,4 +1,4 @@
-"""Robo do Ambient Alone. publicar.txt diz o que fazer: 'conferir' | 'playlists' (uma por Station) | 'bio' (troca a bio pela de bio-youtube.txt) | 'NN texto ID' (corrige a historia) | 'NN teste' (privado) | 'NN publico' | 'NN 2027-01-04T12:00' (agendado, Brasilia)."""
+"""Robo do Ambient Alone. publicar.txt diz o que fazer: 'conferir' | 'playlists' (uma por Station) | 'bio' (troca a bio pela de bio-youtube.txt) | 'NN texto ID' (corrige a historia) | 'NN cancelar ID' (tira do agendamento um video antigo que ainda nao estreou; fica privado) | 'NN teste' (privado) | 'NN publico' | 'NN 2027-01-04T12:00' (agendado, Brasilia)."""
 import os, time
 CANAL = "ambientalone"   # trava: nunca publica em outro canal
 BIO = open("bio-youtube.txt", encoding="utf-8").read().strip()
@@ -78,6 +78,17 @@ def main():
         if i["channelId"] != c[0]["id"] or "\n\nTRACKLIST" not in i["description"]: raise SystemExit("Video errado ou sem tracklist. Nada foi alterado.")
         n = {k: i[k] for k in ("title", "tags", "categoryId", "defaultLanguage") if k in i}; n["description"] = h+i["description"][i["description"].index("\n\nTRACKLIST"):]
         yt.videos().update(part="snippet", body={"id": ordem[2], "snippet": n}).execute(); print("Texto trocado:", ordem[2]); return
+    if ordem[1] == "cancelar":   # so vale para video ainda privado, deste canal, e que nao seja o atual da Station
+        import json
+        i = yt.videos().list(part="snippet,status", id=ordem[2]).execute().get("items", [])
+        if not i or i[0]["snippet"]["channelId"] != c[0]["id"] or i[0]["status"]["privacyStatus"] != "private": raise SystemExit("Video nao encontrado, de outro canal ou ja publico. Nada foi alterado.")
+        if json.load(open(f"videos/{ordem[0]}/video.json")).get("id") == ordem[2]: raise SystemExit("Este e o video atual da Station. Nada foi alterado.")
+        yt.videos().update(part="status", body={"id": ordem[2], "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}).execute()
+        for l in yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", []):
+            for x in yt.playlistItems().list(part="id", playlistId=l["id"], videoId=ordem[2]).execute().get("items", []): yt.playlistItems().delete(id=x["id"]).execute(); print("Saiu da playlist:", l["snippet"]["title"])
+        for vid in (ordem[2], json.load(open(f"videos/{ordem[0]}/video.json")).get("id")):
+            d = yt.videos().list(part="snippet,status,contentDetails", id=vid).execute()["items"][0]; print("Conferido:", vid, d["status"]["privacyStatus"], "| estreia:", d["status"].get("publishAt", "nenhuma"), "|", d["contentDetails"]["duration"], d["status"]["uploadStatus"])
+        return
     if longo != "allowed": raise SystemExit("Telefone do canal ainda nao verificado: o YouTube recusaria um video de 2 horas.")
     from gerar import gerar
     n, modo = ordem; v = gerar(n)
