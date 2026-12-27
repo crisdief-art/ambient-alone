@@ -47,3 +47,4 @@ Anotar em TENDENCIAS.md o que esta funcionando no Ambient Outpost. Mudar este gu
 - Todo video do YouTube, da Station 02 em diante: titulo "STATION NN" no comeco e depois 4 ou 5 frases curtas, uma por vez, com fade suave, dos 14 aos 44 segundos. Depois some tudo e fica so a cena.
 - O texto resume a "historia" do video.json, continua a Station anterior e descreve o que se ve na cena. So em ingles.
 - Receita: cenas/02-video/historia.py (letreiros) e historia.sh (montagem da intro.mp4, com os mesmos parametros do loop.mp4).
+- O video atual de cada Station e o "id" do video.json. Station 02: IR8HIkGRk_s (com historia na tela, substituiu psFbQ1n5_bY em 27/12/2026).
