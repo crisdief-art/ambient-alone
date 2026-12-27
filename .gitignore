@@ -6,3 +6,5 @@ __pycache__
 tiktok-*.mp4
 !videos/*/tiktok-*.mp4
 corte.m4a
+short.mp4
+*.raw

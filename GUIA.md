@@ -66,3 +66,8 @@ The last entry was in your handwriting. / You had never been here before. / It s
 Comentario da 03: If the handwriting is yours, who wrote it? Tell me your theory. The next log opens Monday.
 
 Conferir depois da estreia: retencao da 01 (sem historia na tela) contra a da 02 (com historia) e ajustar pelos numeros.
+
+## Shorts no YouTube (aprovado pelo Cris em 27/12/2026)
+- Terca, quinta e sabado as 20:00, sozinho (shorts.py e short.py), no nivel das chamadas realistas do King Bale: 28 s, a cena da Station revelando o gigante, a historia palavra por palavra e o convite "Full 2 hours on this channel".
+- Toda Station nova precisa de videos/NN/shorts.json com 3 shorts (titulo com #shorts, 4 frases curtas da historia, numero da musica e segundo inicial do tiktok-loop.mp4). Cada um so sai depois da estreia da Station e nunca se repete.
+- As frases seguem as mesmas regras: so ingles, "you" e o personagem, nada falso. shorts.txt: desligado, teste ou ligado.
