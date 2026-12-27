@@ -7,3 +7,14 @@
 - Titulo: 2 ou 3 palavras + "Dark Ambient Music from..." um lugar.
 - Comentarios: elogiam o radio ao fundo e a sensacao de estar sozinho; um pediu musica mais baixa.
 - Ele declara compor em DAW com sintetizadores virtuais e nao usar IA no audio. Nos usamos IA e dizemos isso.
+
+# O que funciona no Futurescapes (@futurescapes-scifiambience)
+
+## 27/12/2026
+Dados: 105 mil inscritos, 30,2 milhoes de views. Cerca de 80% das views do ultimo ano vieram de videos antigos. Referencia, nunca copia.
+1. Inverno e isolamento: e o tema mais forte dele (Sub Zero 5,4 milhoes, Alone 2,5 milhoes, Whiteout 1,1 milhao). Aproveitar o inverno do hemisferio norte.
+2. Continuacoes do que funcionar: Outpost Delta (123 mil) foi o melhor dele em 2026, parente do Outpost Theta (892 mil). Quando uma Station se destacar, fazer outra na mesma linha.
+3. Conto curto ligado as outras Stations: cada descricao continua a historia da anterior (01: tres invernos sozinho e uma resposta; 02: a ida ate quem respondeu). O conto descreve o que aparece na cena.
+4. Mix de 4 a 5 horas quando houver Stations suficientes, sem musica nova: a dele de 5 horas passou de 768 mil. Nao exagerar: a de 19 horas fez 16 mil.
+- O que foi fraco la: titulo sem palavra de busca ("dreamea") e a serie egipcia (Airless).
+- Ele declara compor sem IA. Nos usamos IA e dizemos isso.
