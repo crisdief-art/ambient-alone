@@ -48,3 +48,21 @@ Anotar em TENDENCIAS.md o que esta funcionando no Ambient Outpost. Mudar este gu
 - O texto resume a "historia" do video.json, continua a Station anterior e descreve o que se ve na cena. So em ingles.
 - Receita: cenas/02-video/historia.py (letreiros) e historia.sh (montagem da intro.mp4, com os mesmos parametros do loop.mp4).
 - O video atual de cada Station e o "id" do video.json. Station 02: IR8HIkGRk_s (com historia na tela, substituiu psFbQ1n5_bY em 27/12/2026).
+
+## Roteiro para prender e fidelizar (aprovado pelo Cris em 27/12/2026, da Station 03 em diante)
+1. Misterio antes do titulo: a primeira frase entra aos 3 segundos; o titulo vem depois. (Substitui o "14 a 44 segundos", que vale so para a Station 02.)
+2. "You" e o personagem: quem assiste vive a historia.
+3. Cada video responde uma pergunta e abre outra. A ultima frase aponta para a proxima Station.
+4. Encontro marcado: a descricao termina com a data da proxima Station, so quando a data estiver decidida. O "comentario" do video.json pede um palpite sobre o misterio.
+5. A historia tem que combinar com a cena e com o som (na 03 o radio aparece e toca).
+
+Fio da temporada:
+- 03, posto de escuta: a letra no diario e sua.
+- 04, vagao na neve: ha um lugar reservado no seu nome.
+- 05, farol: o sinal que voce segue sai da sua propria voz (na historia; a musica continua sem voz).
+
+Textos aprovados da Station 03, na tela:
+The last entry was in your handwriting. / You had never been here before. / It said: "Watch the light in the ice." / Tonight, the light is on. / The radio whispers one word. Four.
+Comentario da 03: If the handwriting is yours, who wrote it? Tell me your theory. The next log opens Monday.
+
+Conferir depois da estreia: retencao da 01 (sem historia na tela) contra a da 02 (com historia) e ajustar pelos numeros.
