@@ -1,13 +1,7 @@
-"""Robo do Ambient Alone. publicar.txt diz o que fazer: 'conferir' | 'NN texto ID' (corrige a historia) | 'NN teste' (privado) | 'NN publico' | 'NN 2027-01-04T12:00' (agendado, Brasilia)."""
+"""Robo do Ambient Alone. publicar.txt diz o que fazer: 'conferir' | 'bio' (troca a bio pela de bio-youtube.txt) | 'NN texto ID' (corrige a historia) | 'NN teste' (privado) | 'NN publico' | 'NN 2027-01-04T12:00' (agendado, Brasilia)."""
 import os, time
 CANAL = "ambientalone"   # trava: nunca publica em outro canal
-BIO = """Dark ambient music from the last stations.
-
-Each video is a remote outpost, someone who stayed behind, and a new page of the same story. Slow guitar, deep drones, wind and distant radio for focus, reading, late nights and sleep.
-
-Start with Station 01: The Last Signal.
-
-Music and visuals made with AI tools."""
+BIO = open("bio-youtube.txt", encoding="utf-8").read().strip()
 CHAVES = '"dark ambient" "ambient guitar" "sci-fi ambience" "winter ambience" "focus music" "study music" "sleep music" "isolated outpost"'
 def comentar(yt, canal):
     """Um comentario do canal em cada video ja publico. Nunca repete e nunca comenta em video de outro canal."""
@@ -32,15 +26,16 @@ def main():
     longo = c[0]["status"].get("longUploadsStatus"); print("Canal OK:", nome, "| videos longos (telefone verificado):", longo)
     try:
         b = c[0]["brandingSettings"]; k = b.setdefault("channel", {}); mudou = False
+        troca = (os.environ.get("ORDEM") or open("publicar.txt").read()).split()[0] == "bio"   # so 'bio' troca um texto que ja existe
         for campo, valor in (("description", BIO), ("keywords", CHAVES)):
-            if not k.get(campo): k[campo] = valor; mudou = True
+            if not k.get(campo) or (troca and campo == "description" and k[campo] != valor): k[campo] = valor; mudou = True
         if not (b.get("image") or {}).get("bannerExternalUrl"):
             b["image"] = {"bannerExternalUrl": yt.channelBanners().insert(media_body=M("banner.jpg", mimetype="image/jpeg")).execute()["url"]}; mudou = True
         if mudou: yt.channels().update(part="brandingSettings", body={"id": c[0]["id"], "brandingSettings": b}).execute()
         print("Canal: bio e banner conferidos.")
     except Exception as x: print("Canal nao preenchido:", x)
     ordem = (os.environ.get("ORDEM") or open("publicar.txt").read()).split()
-    if ordem[0] == "conferir": return
+    if ordem[0] in ("conferir", "bio"): return
     if ordem[0] == "comentar": 
         try: comentar(yt, c[0]["id"])
         except Exception as x:

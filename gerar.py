@@ -10,8 +10,12 @@ def som(n):
         c += ["-i", str(p/f"{i}.mp3")]; f.append(f"[{k}:a]aresample=48000,volume={-18-v['volume'][i-1]:.2f}dB[a{k}]"); faixas.append(f"{hora(t)} {v['musicas'][i-1]}"); t += d[i]-X
     total = t+X; m = "a0"
     for k in range(1, len(o)): f.append(f"[{m}][a{k}]acrossfade=d={X}:c1=qsin:c2=qsin[x{k}]"); m = f"x{k}"
-    f.append(f"[{len(o)}:a]volume=-14.8dB[b];[{m}][b]amix=inputs=2:duration=first:normalize=0,afade=t=in:d=4,afade=t=out:st={total-12:.2f}:d=12,alimiter=limit=0.89:level=0[o]")
-    subprocess.run(c+["-stream_loop","-1","-i","fundo.flac","-filter_complex",";".join(f),"-map","[o]","-c:a","aac","-b:a","192k","som.m4a"], check=True)
+    # "camadas" no video.json (Station 03 em diante): musica 3 dB mais baixa, vento mais presente e radio distante. Sem isso, o som e o das Stations 01 e 02.
+    novo = "radio" in v.get("camadas", []); fundo = ["-stream_loop","-1","-i","fundo.flac"] + (["-stream_loop","-1","-i","radio.ogg"] if novo else [])
+    if novo: f.append(f"[{m}]volume=-3dB[mm];[{len(o)}:a]volume=-11.8dB[b];[{len(o)+1}:a]volume=-9dB[rd]"); mix = "[mm][b][rd]amix=inputs=3"
+    else: f.append(f"[{len(o)}:a]volume=-14.8dB[b]"); mix = f"[{m}][b]amix=inputs=2"
+    f.append(f"{mix}:duration=first:normalize=0{',volume=2.7dB' if novo else ''},afade=t=in:d=4,afade=t=out:st={total-12:.2f}:d=12,alimiter=limit=0.89:level=0[o]")
+    subprocess.run(c+fundo+["-filter_complex",";".join(f),"-map","[o]","-c:a","aac","-b:a","192k","som.m4a"], check=True)
     return p, v, faixas
 def gerar(n):
     p, v, faixas = som(n)
