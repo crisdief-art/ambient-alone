@@ -23,9 +23,9 @@ def limpar(yt, canal):
         r = yt.playlistItems().list(part="contentDetails", playlistId=envios, maxResults=50, pageToken=pag).execute(); ids += [i["contentDetails"]["videoId"] for i in r["items"]]; pag = r.get("nextPageToken")
         if not pag: break
     for k in range(0, len(ids), 50):
-        for v in yt.videos().list(part="snippet", id=",".join(ids[k:k+50])).execute()["items"]:
+        for v in yt.videos().list(part="snippet,status", id=",".join(ids[k:k+50])).execute()["items"]:
             i = v["snippet"]
-            if i["channelId"] != canal or FRASE not in i["description"]: print("Sem a frase:", v["id"]); continue
+            if i["channelId"] != canal or FRASE not in i["description"]: print("Sem a frase:", v["id"], "| IA no texto:", "AI" in i["description"], "|", v["status"]); continue
             n = {c: i[c] for c in ("title", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if c in i}; n["description"] = tira(i["description"])
             yt.videos().update(part="snippet", body={"id": v["id"], "snippet": n}).execute()
             d = yt.videos().list(part="snippet,status", id=v["id"]).execute()["items"][0]; s = d["status"]
