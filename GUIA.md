@@ -42,3 +42,8 @@ Anotar em TENDENCIAS.md o que esta funcionando no Ambient Outpost. Mudar este gu
 ## Playlists (pedido do Cris em 27/12/2026)
 - Uma playlist por Station, com o nome "Station NN: Titulo | Dark Ambient Music". O robo cria sozinho ao publicar; fica privada ate a estreia e abre na segunda, na rodada das 12:37.
 - Depois de publicar, gravar o "id" do video no video.json: sem ele a playlist nao abre sozinha.
+
+## Historia na tela (aprovado pelo Cris em 27/12/2026)
+- Todo video do YouTube, da Station 02 em diante: titulo "STATION NN" no comeco e depois 4 ou 5 frases curtas, uma por vez, com fade suave, dos 14 aos 44 segundos. Depois some tudo e fica so a cena.
+- O texto resume a "historia" do video.json, continua a Station anterior e descreve o que se ve na cena. So em ingles.
+- Receita: cenas/02-video/historia.py (letreiros) e historia.sh (montagem da intro.mp4, com os mesmos parametros do loop.mp4).
