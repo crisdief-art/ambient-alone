@@ -102,7 +102,7 @@ def main():
         import json
         i = yt.videos().list(part="snippet", id=ordem[2]).execute()["items"][0]["snippet"]; h = json.load(open(f"videos/{ordem[0]}/video.json"))["historia"]
         if i["channelId"] != c[0]["id"] or "\n\nTRACKLIST" not in i["description"]: raise SystemExit("Video errado ou sem tracklist. Nada foi alterado.")
-        n = {k: i[k] for k in ("title", "tags", "categoryId", "defaultLanguage") if k in i}; n["description"] = h+i["description"][i["description"].index("\n\nTRACKLIST"):]
+        n = {k: i[k] for k in ("title", "tags", "categoryId", "defaultLanguage") if k in i}; n["description"] = __import__("inscricao").com_link(h+i["description"][i["description"].index("\n\nTRACKLIST"):])
         yt.videos().update(part="snippet", body={"id": ordem[2], "snippet": n}).execute(); print("Texto trocado:", ordem[2]); return
     if ordem[1] == "cancelar":   # so vale para video ainda privado, deste canal, e que nao seja o atual da Station
         import json
@@ -120,7 +120,7 @@ def main():
     n, modo = ordem; v = gerar(n)
     s = {"privacyStatus": "public" if modo == "publico" else "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
     if modo not in ("publico", "teste"): s["publishAt"] = modo+":00-03:00"
-    q = yt.videos().insert(part="snippet,status", body={"snippet": {"title": v["titulo"], "description": v["descricao"], "tags": v["tags"], "categoryId": "10", "defaultLanguage": "en"}, "status": s},
+    q = yt.videos().insert(part="snippet,status", body={"snippet": {"title": v["titulo"], "description": __import__("inscricao").com_link(v["descricao"]), "tags": v["tags"], "categoryId": "10", "defaultLanguage": "en"}, "status": s},
         media_body=M("video.mp4", mimetype="video/mp4", chunksize=16 << 20, resumable=True))
     r = None
     while r is None: _, r = q.next_chunk(num_retries=5)

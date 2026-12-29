@@ -91,3 +91,6 @@ Regras da Season 2:
 - Terca, quinta e sabado as 20:00, sozinho (shorts.py e short.py), no nivel das chamadas realistas do King Bale: 28 s, a cena da Station revelando o gigante, a historia palavra por palavra e o convite "Full 2 hours on this channel".
 - Toda Station nova precisa de videos/NN/shorts.json com 3 shorts (titulo com #shorts, 4 frases curtas da historia, numero da musica e segundo inicial do tiktok-loop.mp4). Cada um so sai depois da estreia da Station e nunca se repete.
 - As frases seguem as mesmas regras: so ingles, "you" e o personagem, nada falso. shorts.txt: desligado, teste ou ligado.
+
+## Link de inscricao (29/12/2026)
+O publicar.py ja poe o link de inscricao na 1a linha da descricao dos videos longos (inscricao.py). Nao escrever o link no video.json. O botao sobre os videos vale para o canal todo.
