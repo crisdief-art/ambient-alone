@@ -76,7 +76,7 @@ Conferir depois da estreia: retencao da 01 (sem historia na tela) contra a da 02
 - Playlist por temporada, alem da playlist de cada Station. PENDENTE: o robo ainda nao cria a de temporada. O nome dela nao pode comecar com "Station NN".
 
 Fio da Season 2 (pergunta: quem construiu a rede de estacoes, e por que a sua voz esta nela?):
-- 06, bunker de arquivo (de dentro): voce acha a sua ficha, datada de 1962.
+- 06, bunker de arquivo (de dentro): voce acha a sua ficha, datada de 1962. Imagem base em cenas/06/cena.jpg (29/12/2026; nao gerar outra). Mexer: poeira, luz da luminaria, tela, nevoa e reflexos no chao.
 - 07, radar na floresta (de fora): ele nunca vigiou o ceu, estava apontado para a Station 01. A antena manda na cena; arvores so ao longe, na nevoa.
 - 08, silo de misseis: nao ha missil, so um transmissor.
 - 09, base de submarinos: um submarino voltou sem tripulacao, com o diario da Station 03 a bordo. O Ambient Outpost ja tem uma base de submarinos (BLACK HARBOR): cena, angulo, titulo e historia tem que ser outros.
