@@ -67,6 +67,26 @@ Comentario da 03: If the handwriting is yours, who wrote it? Tell me your theory
 
 Conferir depois da estreia: retencao da 01 (sem historia na tela) contra a da 02 (com historia) e ajustar pelos numeros.
 
+## Temporadas (aprovado pelo Cris em 29/12/2026)
+- Uma historia so, com numeracao corrida: sempre "STATION NN", sem recomecar do 01.
+- Season 1: The Last Signal (Stations 01 a 05). O nome entra so na playlist: nao mexer no que ja foi publicado ou agendado.
+- Season 2: Cold War Files (Stations 06 a 10). A 06 cai por volta de 01/02/2027, no ritmo de uma por semana.
+- Na tela, na Season 2: "STATION NN" e, embaixo, menor, "Cold War Files". Titulo: "NOME DO LUGAR — Dark Ambient Music from a Cold War Station | 2 Hours" (o tempo e o real do video).
+- Capa: mesmo layout, com verde de radar como cor da temporada. Na cena, a cor fria segue mandando; o verde aparece em telas e paineis.
+- Playlist por temporada, alem da playlist de cada Station. PENDENTE: o robo ainda nao cria a de temporada. O nome dela nao pode comecar com "Station NN".
+
+Fio da Season 2 (pergunta: quem construiu a rede de estacoes, e por que a sua voz esta nela?):
+- 06, bunker de arquivo (de dentro): voce acha a sua ficha, datada de 1962.
+- 07, radar na floresta (de fora): ele nunca vigiou o ceu, estava apontado para a Station 01. A antena manda na cena; arvores so ao longe, na nevoa.
+- 08, silo de misseis: nao ha missil, so um transmissor.
+- 09, base de submarinos: um submarino voltou sem tripulacao, com o diario da Station 03 a bordo. O Ambient Outpost ja tem uma base de submarinos (BLACK HARBOR): cena, angulo, titulo e historia tem que ser outros.
+- 10, sala de comando (de dentro): a ultima ordem ainda esta de pe, e quem assinou foi voce.
+
+Regras da Season 2:
+- ULTRARREALISTA, no nivel do Ambient Outpost (pedido do Cris em 29/12/2026): foto de cinema, luz natural, materiais com desgaste de verdade (concreto manchado, ferrugem, tinta descascada, gelo, poeira). Nada com cara de desenho, jogo ou 3D. Vale todo o "Padrao de realismo"; o nivel e dele, a cena e sempre nossa.
+- Lugares inventados: a descricao diz que lugares e fatos sao ficticios. Lugar real, so com fato conferido.
+- Sem bandeiras, simbolos, nomes de governos ou politica. Sem pessoas.
+
 ## Shorts no YouTube (aprovado pelo Cris em 27/12/2026)
 - Terca, quinta e sabado as 20:00, sozinho (shorts.py e short.py), no nivel das chamadas realistas do King Bale: 28 s, a cena da Station revelando o gigante, a historia palavra por palavra e o convite "Full 2 hours on this channel".
 - Toda Station nova precisa de videos/NN/shorts.json com 3 shorts (titulo com #shorts, 4 frases curtas da historia, numero da musica e segundo inicial do tiktok-loop.mp4). Cada um so sai depois da estreia da Station e nunca se repete.
