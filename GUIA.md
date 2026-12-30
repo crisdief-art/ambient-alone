@@ -16,7 +16,7 @@ Pedido do Cris em 27/12/2026. Referencia: canal Ambient Outpost (UCdCdZg90LAvxLW
 ## Imagem (cena original, no mesmo clima)
 Referencia de estilo, nunca copia: nao usar a imagem dele, nem refazer a mesma cena, titulo ou letreiro.
 1. Escala: um abrigo minusculo e aceso perto de uma estrutura gigantesca.
-2. Uma cor fria domina a cena; o unico calor e a janela ou o painel. Pontos vermelhos de sinalizacao ao longe.
+2. Uma cor fria domina a cena; o calor vem da janela ou do painel. Pontos vermelhos de sinalizacao ao longe. O gigante pode ter uma cor quente gasta, como ferrugem, com o resto da cena frio (aprovado pelo Cris em 30/12/2026).
 3. Concreto, ferrugem, gelo, neblina, agua ou neve. Foto de cinema, nada de desenho.
 4. Dois pontos de vista, alternando: de fora (abrigo e gigante) e de dentro (mesa com monitores antigos e janela).
 5. Espaco limpo no ceu para um titulo curto, de 2 a 3 palavras.
